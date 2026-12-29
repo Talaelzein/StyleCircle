@@ -10,6 +10,7 @@ export default function AuthPage({ mode, onLogin }) {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -58,7 +59,7 @@ export default function AuthPage({ mode, onLogin }) {
   }
 
   return (
-    <main className="shell auth-shell">
+    <main className="shell auth-shell sc-auth">
       <div className="eyebrow">
         YOUR SOCIAL FASHION CLOSET
       </div>
@@ -111,7 +112,7 @@ export default function AuthPage({ mode, onLogin }) {
           <label>
             Password
             <input
-              type="password"
+              type={showPassword ? "text" : "password"}
               placeholder="Password"
               autoComplete={isSignup ? "new-password" : "current-password"}
               value={password}
@@ -119,6 +120,7 @@ export default function AuthPage({ mode, onLogin }) {
               minLength={isSignup ? 8 : 1}
               required
             />
+            <button className="sc-password-toggle" type="button" onClick={()=>setShowPassword(v=>!v)} aria-pressed={showPassword}>{showPassword ? "Hide password" : "Show password"}</button>
           </label>
 
           {error && (

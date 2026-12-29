@@ -79,7 +79,7 @@ export default function App() {
           <AuthPage mode="login" onLogin={handleLogin} />} />
         <Route path="/signup" element={session ? <Navigate to="/home" replace /> :
           <AuthPage mode="signup" onLogin={handleLogin} />} />
-        <Route path="/home" element={session ? <Home user={session.user} /> : <Navigate to="/login" replace />} />
+        <Route path="/home" element={session ? <Home user={session.user} token={session.token} /> : <Navigate to="/login" replace />} />
         <Route path="/wardrobe" element={session ? <Wardrobe user={session.user} token={session.token} onLogout={handleLogout} /> : <Navigate to="/login" replace />} />
         <Route path="/wardrobe/:category" element={session ? <Wardrobe user={session.user} token={session.token} onLogout={handleLogout} /> : <Navigate to="/login" replace />} />
         <Route path="/outfits" element={session ? <OutfitBuilder user={session.user} token={session.token} onLogout={handleLogout} /> : <Navigate to="/login" replace />} />
