@@ -3,10 +3,10 @@
 Goal: launch a genuinely useful free wardrobe app that also demonstrates engineering quality and can become a sustainable business. Preserve the capstone as the baseline; land changes through the 2.0 branch.
 
 ## First milestone: mobile-first visual identity
-- A more confident plum, raspberry, lime and lilac palette, keeping the existing illustrated assets.
+- A refined beige, sand, linen, taupe and espresso palette, keeping the existing illustrated assets.
 - Core navigation plus a More menu, with bottom tabs at mobile widths.
 - Dashboard with real authenticated closet, saved outfit and favorite counts. Loading or unavailable counts are not presented as zero.
-- Faster static welcome screen, clearer sign-in, password visibility control.
+- Original animated closet welcome with replay and skip options, clearer sign-in, password visibility control.
 - Existing routes and backend functionality retained.
 
 ## Next milestones before store submission

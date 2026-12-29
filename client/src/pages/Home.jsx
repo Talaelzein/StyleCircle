@@ -4,9 +4,9 @@ import { closetCategories } from "../data/categories.js";
 import useClosetData from "../hooks/useClosetData.js";
 
 const actions = [
-  { to:"/outfits", title:"Create a look", desc:"Put your own pieces together.", symbol:"✦", theme:"rose" },
-  { to:"/suggestions", title:"Mix & Match", desc:"Discover new ways to wear your clothes.", symbol:"↗", theme:"lime" },
-  { to:"/fitchecks", title:"Ask your circle", desc:"Let your friends vote on two looks.", symbol:"♡", theme:"lilac" },
+  { to:"/outfits", title:"Create a look", desc:"Put your own pieces together.", symbol:"✦", theme:"sand" },
+  { to:"/suggestions", title:"Mix & Match", desc:"Discover new ways to wear your clothes.", symbol:"↗", theme:"linen" },
+  { to:"/fitchecks", title:"Ask your circle", desc:"Let your friends vote on two looks.", symbol:"♡", theme:"taupe" },
   { to:"/planner", title:"Plan your week", desc:"Know what you're wearing next.", symbol:"▦", theme:"cream" },
 ];
 const extras = [
@@ -30,6 +30,7 @@ export default function Home({ user, token }) {
       <section className="sc-section" aria-labelledby="closet-heading"><div className="sc-section-heading"><h2 id="closet-heading">Inside your closet</h2><Link className="sc-small-link" to="/wardrobe">View all ↗</Link></div><div className="home-category-strip">{closetCategories.slice(0,4).map(category=><CategoryCard key={category.key} category={category} compact count={loading||error?undefined:clothes.filter(c=>c.category===category.key).length}/>)}</div></section>
       <section className="sc-studio-feature"><div><p className="sc-kicker">AI STYLE STUDIO</p><h2>Try it on.<br/><em>Make it yours.</em></h2><p>Preview selected pieces on your own photo with AI-assisted styling. An inspiration tool, not a guarantee of fit.</p><Link className="sc-hero-button" to="/fitting-room">Open the studio ↗</Link></div><img src="/illustrations/categories/dresses.webp" alt="Illustrated fashion dresses" loading="lazy"/></section>
       <section className="sc-section" aria-labelledby="tools-heading"><div className="sc-section-heading"><h2 id="tools-heading">More ways to style</h2></div><div className="sc-extra-grid">{extras.map(([to,title,desc])=><Link to={to} key={to}><div><h3>{title}</h3><p>{desc}</p></div><span aria-hidden="true">↗</span></Link>)}</div></section>
+      <a href="/?replay=1" className="intro-replay-link">↺ Replay opening animation</a>
     </main>
   );
 }
